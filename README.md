@@ -25,7 +25,8 @@ Tested on a staging site first, then handed to the site team to add via
 Divi > Theme Options > Integration > body code.
 
 ## Screenshots
-(add your images here)
+![Widget closed](screenshots/widget-closed.png)
+![Widget open](screenshots/widget-open.png)
 
 ## What I learned
 Planning a client-facing feature, matching a brand, testing on a staging site before going
