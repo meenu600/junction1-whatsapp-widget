@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junction1 – WhatsApp Button Demo</title>
+  <style>
+    /* ====== BRAND SETTINGS: change codes here ====== */
+    :root {
+      --brand-black: #000000;
+      --brand-lime:  #8dc63f;   /* estimated from the website */
+      --brand-blue:  #1b3a9a;   /* estimated from the logo */
+      --whatsapp-green: #25D366;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: #111;
+      color: #fff;
+    }
+
+    /* ----- Header (black bar like the real site) ----- */
+    .site-header {
+      background: var(--brand-black);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-box {
+      background: var(--brand-blue);
+      padding: 8px 14px 0;
+      display: inline-block;
+      text-align: center;
+    }
+    .logo-box .name {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .logo-box .name span {
+      display: inline-block;
+      background: var(--brand-lime);
+      color: #fff;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      margin-left: 4px;
+    }
+    .logo-box .tag {
+      background: var(--brand-lime);
+      color: var(--brand-blue);
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      padding: 3px 0;
+      margin: 4px -14px 0;
+    }
+
+    .menu-icon { font-size: 30px; }
+
+    /* ----- Hero section ----- */
+    .hero {
+      min-height: 70vh;
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #1c1c1c, #3a3a3a);
+    }
+    .hero h1 { margin: 0; font-size: 56px; line-height: 1.1; }
+    .hero .lime { color: var(--brand-lime); }
+
+    /* ----- WhatsApp chat widget ----- */
+    .wa-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+
+    .wa-button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--whatsapp-green);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px 12px 14px;
+      border-radius: 50px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: wa-pulse 2.5s infinite;
+    }
+    .wa-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .wa-icon {
+      width: 38px;
+      height: 38px;
+      background: #fff;
+      color: var(--whatsapp-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .wa-icon svg { width: 22px; height: 22px; }
+
+    .wa-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .wa-text strong { font-size: 15px; }
+    .wa-text small { font-size: 12px; opacity: 0.9; }
+
+    @keyframes wa-pulse {
+      0%   { box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 0 0 rgba(37,211,102,0.6); }
+      70%  { box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    /* Phones: header smaller, button becomes a round icon */
+    @media (max-width: 600px) {
+      .site-header { padding: 12px 20px; }
+      .hero { padding: 50px 20px; }
+      .hero h1 { font-size: 38px; }
+      .wa-text { display: none; }
+      .wa-button { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo-box">
+      <div class="name">JUNCTION<span>1</span></div>
+      <div class="tag">ONE STOP SIGN SHOP</div>
+    </div>
+    <div class="menu-icon">☰</div>
+  </header>
+
+  <section class="hero">
+    <h1>
+      <span class="lime">Junction 1</span><br>
+      The one stop<br>
+      sign shop
+    </h1>
+  </section>
+
+  <div class="wa-widget">
+    <a class="wa-button"
+       href="https://wa.me/916374825792?text=Hello%20Junction1%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services."
+       target="_blank" rel="noopener" aria-label="Chat with Junction1 on WhatsApp">
+      <span class="wa-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.03 2 11c0 2.1.8 4.03 2.14 5.55L3 22l5.7-1.9c1.04.3 2.15.4 3.3.4 5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
+          <circle cx="8" cy="11" r="1.2" fill="#fff"/>
+          <circle cx="12" cy="11" r="1.2" fill="#fff"/>
+          <circle cx="16" cy="11" r="1.2" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="wa-text">
+        <strong>Chat with us</strong>
+        <small>on WhatsApp</small>
+      </span>
+    </a>
+  </div>
+
+</body>
+</html>
